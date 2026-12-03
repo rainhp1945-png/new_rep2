@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Список животных</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+        .btn { display: inline-block; margin-bottom: 15px; padding: 5px 10px; border: 1px solid #000; text-decoration: none; color: #000; }
+    </style>
+</head>
+<body>
+    <h1>Список животных</h1>
+    <a href="{% url 'index' %}" class="btn">На главную</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Кличка</th>
+                <th>Имя</th>
+                <th>Порода</th>
+                <th>Владелец</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for animal in animals %}
+            <tr>
+                <!-- Выводим данные в ячейках таблицы -->
+                <td>{{ animal.nickname }}</td>
+                <td>{{ animal.name }}</td>
+                <td>{{ animal.breed.name }}</td>
+                <td>{{ animal.client.fio }}</td>
+                <!-- Ссылка на карточку животного в отдельном столбце -->
+                <td><a href="{% url 'animal_detail' animal.pk %}">Открыть карточку</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center;">Животных пока нет.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Карточка животного</title></head>
+<body>
+    <h1>Карточка: {{ animal.nickname }}</h1>
+    <a href="{% url 'animal_list' %}">Назад к списку</a>
+    <p><strong>Имя:</strong> {{ animal.name }}</p>
+    <p><strong>Порода:</strong> {{ animal.breed.name }}</p>
+    <p><strong>Владелец:</strong> {{ animal.client.fio }} ({{ animal.client.phone }})</p>
+    <p><strong>Дата рождения:</strong> {{ animal.birth_date }}</p>
+
+    <h2>История приёмов</h2>
+    <table border="1">
+        <tr><th>Дата</th><th>Время</th><th>Врач</th><th>Назначение</th><th>Стоимость</th><th>Процедуры</th></tr>
+        {% for appt in animal.appointment_set.all %}
+        <tr>
+            <td>{{ appt.date }}</td>
+            <td>{{ appt.time }}</td>
+            <td>{{ appt.doctor.fio }}</td>
+            <td>{{ appt.prescription_text }}</td>
+            <td>{{ appt.cost }}</td>
+            <td>
+                {% for presc in appt.prescription_set.all %}
+                    <div>
+                        {% if presc.procedure.vaccination %}{{ presc.procedure.vaccination }}<br>{% endif %}
+                        {% if presc.procedure.bandage %}{{ presc.procedure.bandage }}<br>{% endif %}
+                        {% if presc.procedure.operation %}{{ presc.procedure.operation }}{% endif %}
+                    </div>
+                {% empty %}
+                    <span style="color: gray;">Нет процедур</span>
+                {% endfor %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Приёмов не было.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

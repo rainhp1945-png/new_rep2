@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Приёмы на дату</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+        .filter-form { margin-bottom: 20px; padding: 10px; border: 1px solid #ccc; }
+        .btn { display: inline-block; padding: 5px 10px; border: 1px solid #000; text-decoration: none; color: #000; }
+    </style>
+</head>
+<body>
+    <h1>Ветклиника</h1>
+
+    <!-- Ссылка на главную в виде обычного текста, чтобы не было лишних кнопок -->
+    <p><a href="{% url 'index' %}">← Вернуться на главную</a></p>
+
+    <!-- GET-форма для фильтрации -->
+    <form method="get" action="{% url 'appointment_list' %}" class="filter-form">
+        <label for="date">Дата:</label>
+        <input type="date" name="date" id="date" value="{{ selected_date }}">
+        <button type="submit" class="btn">Показать</button>
+        <a href="{% url 'appointment_list' %}" class="btn">Сбросить</a>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Время</th>
+                <th>Питомец</th>
+                <th>Владелец</th>
+                <th>Врач</th>
+                <th>Назначение</th>
+                <th>Стоимость</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appt in appointments %}
+            <tr>
+                <td>{{ appt.date }}</td>
+                <td>{{ appt.time }}</td>
+                <td>{{ appt.pet.nickname }}</td>
+                <td>{{ appt.pet.client.fio }}</td>
+                <td>{{ appt.doctor.fio }}</td>
+                <td>{{ appt.prescription_text }}</td>
+                <td>{{ appt.cost }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">Приёмов на эту дату нет.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
